@@ -34,7 +34,7 @@ Customers ──< Installed Assets ──< Service Tickets >── Technicians
                                        └──> Invoices
 ```
 
-## Workflows (`deluge-scripts/`)
+## Workflows (`.dg` files)
 
 | # | Workflow | Trigger |
 |---|---|---|
@@ -59,16 +59,15 @@ Customers ──< Installed Assets ──< Service Tickets >── Technicians
 ## How to run it
 
 1. Sign in to [Zoho Creator](https://creator.zoho.com).
-2. Go to **Create Application → Import** and upload `app-export/VoltGrid.ds`.
-3. Import the CSVs in `sample-data/`, in numbered order, into each form's report.
+2. Go to **Create Application → Import** and upload `VoltGrid.ds`.
+3. Import the 4 CSV files, in numbered order, into each form's report.
 
 ## Repository structure
 
 ```
-app-export/       Full Zoho Creator application export (.ds)
-deluge-scripts/   The 7 workflow scripts in Deluge
-sample-data/      Seed data (fictional companies and people)
-screenshots/      Dashboard, invoices and validation screens
+VoltGrid.ds       Full Zoho Creator application export
+*.dg              The 7 workflow scripts in Deluge
+*.csv             Seed data (fictional companies and people)
 ```
 
 All the data in this repository is fictional.
