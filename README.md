@@ -60,6 +60,14 @@ Customers ──< Installed Assets ──< Service Tickets >── Technicians
 | Out-of-Contract ticket, 2 × SP-INV-03, 4h | ₹2,200 + ₹3,200 + ₹1,500 = ₹6,900 | ✅ |
 | Dashboard KPIs | Match the underlying records | ✅ |
 
+### Invoices generated automatically when a ticket closes
+
+![Auto-generated invoices](invoices.png)
+
+### Validation blocking an incompatible part
+
+![Part compatibility validation](validation-error.png)
+
 ## How to run it
 
 1. Sign in to [Zoho Creator](https://creator.zoho.com).
