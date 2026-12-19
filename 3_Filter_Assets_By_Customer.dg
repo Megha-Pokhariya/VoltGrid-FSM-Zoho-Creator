@@ -1,0 +1,7 @@
+// Service Tickets | Created or Edited | User input of Customers
+clear Installed_Assets;
+if(input.Customers != null)
+{
+	assetIds = Installed_Assets[Customers == input.Customers].ID.getAll();
+	input.Installed_Assets:ui.add(assetIds);
+}

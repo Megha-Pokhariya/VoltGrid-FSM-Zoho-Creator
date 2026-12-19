@@ -1,0 +1,21 @@
+// Service Tickets | Created or Edited | User input of Installed_Assets
+// Only technicians in the customer's zone, with the asset's skill, who are Available
+clear Assigned_Technician;
+if(input.Customers != null && input.Installed_Assets != null)
+{
+	cust = Customers[ID == input.Customers];
+	asset = Installed_Assets[ID == input.Installed_Assets];
+	techIds = List();
+	for each t in Technicians_Form[Assigned_Zone == cust.Zone && Current_Status == "Available"]
+	{
+		if(t.Skills.contains(asset.Asset_Type))
+		{
+			techIds.add(t.ID);
+		}
+	}
+	input.Assigned_Technician:ui.add(techIds);
+	if(techIds.size() == 0)
+	{
+		alert "No available " + asset.Asset_Type + " technician in " + cust.Zone + ". Save as Open and assign later.";
+	}
+}

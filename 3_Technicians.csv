@@ -1,0 +1,11 @@
+Employee ID,Name,Email,Assigned Zone,Skills,Current Status,Hourly Cost Rate
+EMP-101,Rohan Sharma,rohan.sharma@voltgrid.in,NCR,"Industrial UPS, EV Charger",Available,450
+EMP-102,Priya Nair,priya.nair@voltgrid.in,NCR,"Solar Inverter, Industrial UPS",On-Job,500
+EMP-103,Vikram Rawat,vikram.rawat@voltgrid.in,Dehradun,Industrial UPS,Available,400
+EMP-104,Anjali Bisht,anjali.bisht@voltgrid.in,Dehradun,"Solar Inverter, EV Charger",Available,480
+EMP-105,Sandeep Negi,sandeep.negi@voltgrid.in,Dehradun,"Solar Inverter, Industrial UPS, EV Charger",On-Leave,550
+EMP-106,Harpreet Gill,harpreet.gill@voltgrid.in,Chandigarh,"EV Charger, Industrial UPS",Available,460
+EMP-107,Meera Joshi,meera.joshi@voltgrid.in,Chandigarh,Solar Inverter,Available,420
+EMP-108,Karan Rathore,karan.rathore@voltgrid.in,Jaipur,"Solar Inverter, Industrial UPS",Available,440
+EMP-109,Devendra Singh,devendra.singh@voltgrid.in,Jaipur,EV Charger,Available,470
+EMP-110,Neha Kulkarni,neha.kulkarni@voltgrid.in,NCR,EV Charger,Available,490

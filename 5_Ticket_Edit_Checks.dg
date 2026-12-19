@@ -1,0 +1,44 @@
+// Service Tickets | Edited | Validations on form submission
+errors = List();
+savedTicket = Service_Tickets[ID == input.ID];
+if(savedTicket.Job_Status == "Closed")
+{
+	errors.add("This ticket is Closed and invoiced. It cannot be changed.");
+}
+if(input.Job_Status != "Open" && input.Assigned_Technician == null)
+{
+	errors.add("Assign a technician before moving the ticket past Open.");
+}
+asset = Installed_Assets[ID == input.Installed_Assets];
+for each r in input.Parts_Used
+{
+	part = Spare_Parts_Inventory[ID == r.Part];
+	if(part.Compatible_Asset_Type != asset.Asset_Type)
+	{
+		errors.add(part.Part_SKU + " is a " + part.Compatible_Asset_Type + " part, not for " + asset.Asset_Type + ".");
+	}
+	if(r.Quantity_Used > part.Stock_on_Hand)
+	{
+		errors.add("Only " + part.Stock_on_Hand + " of " + part.Part_SKU + " in stock. Reduce quantity or set status to Pending Parts.");
+	}
+}
+if(input.Job_Status == "Closed")
+{
+	if(input.Labor_Hours == null || input.Labor_Hours <= 0)
+	{
+		errors.add("Labor Hours must be greater than 0 to close.");
+	}
+	if(input.Proof_of_Work_Photo == null || input.Proof_of_Work_Photo == "")
+	{
+		errors.add("Upload a Proof-of-Work Photo to close.");
+	}
+	if(input.Customer_Digital_Signature == null || input.Customer_Digital_Signature == "")
+	{
+		errors.add("Capture the Customer Digital Signature to close.");
+	}
+}
+if(errors.size() > 0)
+{
+	alert errors.toString("\n");
+	cancel submit;
+}

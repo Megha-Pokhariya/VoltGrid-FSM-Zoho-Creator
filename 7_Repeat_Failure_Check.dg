@@ -1,0 +1,19 @@
+// Service Tickets | Created | Validations on form submission
+// Flags a ticket if the same asset had a ticket closed in the last 30 days
+if(input.Installed_Assets != null)
+{
+	cutoff = zoho.currenttime.subDay(30);
+	prevTickets = Service_Tickets[Installed_Assets == input.Installed_Assets && Job_Status == "Closed" && Closed_Timestamp >= cutoff];
+	if(prevTickets.count() > 0)
+	{
+		input.Repeat_Failure = true;
+		for each p in prevTickets
+		{
+			p.Caused_Repeat = true;
+		}
+	}
+	else
+	{
+		input.Repeat_Failure = false;
+	}
+}

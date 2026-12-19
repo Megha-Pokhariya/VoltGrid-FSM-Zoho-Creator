@@ -1,0 +1,13 @@
+Serial Number,Asset Type,Customer,Installation Date,Warranty Expiry Date,AMC Status
+VG-UPS-1001,Industrial UPS,Apex Multi-Specialty Hospital,2025-06-15,2027-06-15,Active
+VG-UPS-1002,Industrial UPS,Apex Multi-Specialty Hospital,2023-04-10,2025-04-10,Active
+VG-SOL-3001,Solar Inverter,Himalayan Heritage Resort,2025-11-20,2027-11-20,Active
+VG-EV-2003,EV Charger,Himalayan Heritage Resort,2023-07-18,2025-07-18,Expired
+VG-SOL-3002,Solar Inverter,Shivalik Precision Manufacturing,2023-08-05,2025-08-05,Active
+VG-EV-2002,EV Charger,Chandigarh Tech Park Pvt Ltd,2024-02-14,2026-02-14,Active
+VG-UPS-1005,Industrial UPS,Chandigarh Tech Park Pvt Ltd,2022-01-25,2024-01-25,Expired
+VG-EV-2004,EV Charger,Pink City Grand Hotel,2026-03-01,2028-03-01,Active
+VG-UPS-1003,Industrial UPS,Pink City Grand Hotel,2023-09-12,2025-09-12,Active
+VG-SOL-3003,Solar Inverter,Rajputana Textiles Ltd,2022-11-01,2024-11-01,Expired
+VG-EV-2001,EV Charger,Metro EV Hub Gurgaon,2026-01-10,2028-01-10,Active
+VG-UPS-1004,Industrial UPS,Doon Valley Diagnostics,2022-05-20,2024-05-20,Expired

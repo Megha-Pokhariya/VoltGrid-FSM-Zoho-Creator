@@ -1,0 +1,84 @@
+// Service Tickets | Edited | Successful form submission
+// Deducts stock, sends reorder alerts, generates the invoice, frees the technician
+if(input.Job_Status == "Closed" && input.Invoice_Generated != true)
+{
+	asset = Installed_Assets[ID == input.Installed_Assets];
+	partsGross = 0.0;
+	partsCost = 0.0;
+	for each r in input.Parts_Used
+	{
+		part = Spare_Parts_Inventory[ID == r.Part];
+		newStock = part.Stock_on_Hand - r.Quantity_Used;
+		part.Stock_on_Hand = newStock;
+		partsGross = partsGross + r.Quantity_Used * part.Unit_Selling_Price;
+		partsCost = partsCost + r.Quantity_Used * part.Unit_Cost_Price;
+		if(newStock < part.Reorder_Level)
+		{
+			sendmail
+			[
+				from :zoho.adminuserid
+				to :zoho.adminuserid
+				subject :"Reorder alert: " + part.Part_SKU + " " + part.Part_Name
+				message :"Stock is now " + newStock + ", below reorder level " + part.Reorder_Level + "."
+			]
+		}
+	}
+	contractType = "Out-of-Contract";
+	if(asset.Warranty_Expiry_Date != null && input.Reported_Timestamp.toDate() <= asset.Warranty_Expiry_Date)
+	{
+		contractType = "Warranty";
+	}
+	else if(asset.AMC_Status == "Active")
+	{
+		contractType = "AMC";
+	}
+	laborTotal = input.Labor_Hours * 800;
+	calloutFee = 1500;
+	discountAmt = 0;
+	partsBilled = partsGross;
+	if(contractType == "Warranty")
+	{
+		discountAmt = partsGross + laborTotal + calloutFee;
+		partsBilled = 0;
+	}
+	else if(contractType == "AMC")
+	{
+		discountAmt = laborTotal + calloutFee + partsGross * 0.2;
+		partsBilled = partsGross * 0.8;
+	}
+	insert into Invoices
+	[
+		Added_User = zoho.loginuser
+		Customers = input.Customers
+		Invoice_Date = zoho.currentdate
+		Contract_Applied = contractType
+		Parts_Total = partsGross
+		Labour_Total = laborTotal
+		Callout_Fee = calloutFee
+		Discount = discountAmt
+		Final_Payable_Amount = partsGross + laborTotal + calloutFee - discountAmt
+		Parts_Cost_Total = partsCost
+		Parts_Margin = partsBilled - partsCost
+		Payment_Status = "Unpaid"
+	]
+	input.Invoice_Generated = true;
+	input.Closed_Timestamp = zoho.currenttime;
+	if(zoho.currenttime <= input.SLA_Deadline)
+	{
+		input.SLA_Met = true;
+	}
+	else
+	{
+		input.SLA_Met = false;
+	}
+	if(input.Assigned_Technician != null)
+	{
+		tech = Technicians_Form[ID == input.Assigned_Technician];
+		tech.Current_Status = "Available";
+	}
+}
+else if(input.Assigned_Technician != null)
+{
+	tech = Technicians_Form[ID == input.Assigned_Technician];
+	tech.Current_Status = "On-Job";
+}

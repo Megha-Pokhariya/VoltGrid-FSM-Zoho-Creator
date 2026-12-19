@@ -1,0 +1,2707 @@
+/*
+ * Author       : meghapokhariya2004
+ * Generated on : 19-Dec-2026 14:54:53
+ * Version      : 1.0
+ */
+ application "VoltGrid"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Customers
+		{
+			success message = "Customer Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Company_name
+			(
+    			type = text
+				displayname = "Company name "
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Zone
+			(
+				type = picklist
+				maxchar = 100
+				values = {"NCR","Dehradun","Chandigarh","Jaipur"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Tier
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Platinum","Gold","Standard"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Billing_Email
+			(
+    			type = email
+				displayname = "Billing Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Credit_Limit
+			(
+				displayname = "Credit Limit "
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Installed_Assets
+		{
+			displayname = "Installed Assets"
+			success message = "Asset Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Serial_Number
+			(
+    			type = text
+				displayname = "Serial Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Asset_Type
+			(
+				type = picklist
+				displayname = "Asset Type"
+				maxchar = 100
+				values = {"Solar Inverter","Industrial UPS","EV Charger"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customers
+			(
+				type = picklist	
+				values  = Customers.ID
+    			displayformat = [Company_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Installation_Date
+			(
+    			type = date
+				displayname = "Installation Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Warranty_Expiry_Date
+			(
+    			type = date
+				displayname = "Warranty Expiry Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have AMC_Status
+			(
+				type = radiobuttons
+				displayname = "AMC Status"
+				maxchar = 100
+				values = {"Active","Expired"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Installed"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Invoices
+		{
+			success message = "Invoice Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Invoice_Number
+			(
+    			type = autonumber
+				displayname = "Invoice Number"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customers
+			(
+				type = picklist	
+				values  = Customers.ID
+    			displayformat = [Company_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Invoice_Date
+			(
+    			type = date
+				displayname = "Invoice Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Contract_Applied
+			(
+				type = picklist
+				displayname = "	Contract Applied"
+				maxchar = 100
+				values = {"Warranty","AMC","Out-of-Contract"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Parts_Total
+			(
+				displayname = "Parts Total"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Labour_Total
+			(
+				displayname = "Labour Total"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Callout_Fee
+			(
+				displayname = "Callout Fee"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Discount
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Final_Payable_Amount
+			(
+				displayname = "Final Payable Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Parts_Cost_Total
+			(
+				displayname = "Parts Cost Total"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Parts_Margin
+			(
+				displayname = "Parts Margin"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Payment_Status
+			(
+				type = picklist
+				displayname = "Payment Status"
+				maxchar = 100
+				values = {"Unpaid","Paid"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Self_Service_Form
+		{
+			displayname = "Self Service Form"
+			success message = "Self Service Added Successfully"
+			What_do_you_want_to_do1
+			(
+				type = section
+				displayname = "What do you want to do?"
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			plain1
+			(
+    			type = plaintext
+				value = "<p class=\"zw-paragraph heading0\" style=\"margin: 0px 0px 0pt; line-height: 1.2; text-align: left; direction: ltr\"><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">💡 </span><span class=\"size\" style=\"font-size: 12pt; font-weight: 600; vertical-align: baseline\">Creator tip:</span><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\"> Use this sample form to capture data. Below is an example of how it may look.</span></span></span><br /></p><p class=\"zw-paragraph heading0\" style=\"margin: 0px 0px 0pt; line-height: 1.2; text-align: left; direction: ltr\"><br /></p><div><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">Feel free to tweak things via the </span></span></span><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">form builder. Every form submission is recorded in a </span></span></span><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">r</span></span></span><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">eport and can be visuali</span></span></span><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">z</span></span></span><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\">ed.</span></span></span><br /></div><div><br /></div><div><span class=\"highlight\" style=\"background-color: rgba(0, 0, 0, 0)\"><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; letter-spacing: 0pt\">N</span></span></span></span><span class=\"highlight\" style=\"background-color: rgba(0, 0, 0, 0)\"><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400; font-style: normal; font-variant: normal; text-decoration: none; letter-spacing: 0pt\">ote: </span></span></span></span><span class=\"highlight\" style=\"background-color: rgba(0, 0, 0, 0)\"><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; font-variant: normal; text-decoration: none; letter-spacing: 0pt; font-weight: 400; vertical-align: baseline; font-style: normal\">If you're capturing sensitive data via a field,</span></span></span></span><span class=\"highlight\" style=\"background-color: rgba(0, 0, 0, 0)\"><span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; font-variant: normal; text-decoration: none; letter-spacing: 0pt; font-weight: 400; vertical-align: baseline; font-style: normal\"> take a look at its properties to make it secured.</span></span></span></span><br /></div>"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			What_do_you_want_to_do
+			(
+				type = picklist
+				displayname = "What do you want to do?"
+				maxchar = 100
+				values = {"Leave Request","Timesheet Entry","Expense Claim","Something else"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Leave_Request
+			(
+				type = section
+				displayname = "Leave Request"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Leave_Type
+			(
+				type = picklist
+				displayname = "Leave Type"
+				maxchar = 100
+				values = {"Casual Leave","Sick Leave","Annual Leave"}
+				others option = true
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Start_Date
+			(
+    			type = date
+				displayname = "Start Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			End_Date
+			(
+    			type = date
+				displayname = "End Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Reason
+			(
+    			type = text
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Emergency_Contact
+			(
+    			type = text
+				displayname = "Emergency Contact"
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Timesheet_Entry
+			(
+				type = section
+				displayname = "Timesheet Entry"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Date_field
+			(
+    			type = date
+				displayname = "Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Hours_Worked
+			(
+				type = number
+				displayname = "Hours Worked"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Project_Task
+			(
+    			type = text
+				displayname = "Project/Task"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Notes
+			(
+    			type = text
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Expense_Claim
+			(
+				type = section
+				displayname = "Expense Claim"
+				visibility = true
+	 			row = 4
+	 			column = 0   
+				width = medium
+			)
+			Expense_Date
+			(
+    			type = date
+				displayname = "Expense Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Amount
+			(
+				type = USD
+				format = commadotwestern
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Expense_Type
+			(
+				type = picklist
+				displayname = "Expense Type"
+				maxchar = 100
+				values = {"Travel - Client Meeting","Meals","Accommodation","Software Subscription"}
+				others option = true
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Notes1
+			(
+    			type = text
+				displayname = "Notes"
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Something_Else
+			(
+				type = section
+				displayname = "Something Else"
+	 			row = 5
+	 			column = 0   
+				width = medium
+			)
+			plain
+			(
+    			type = plaintext
+				value = "<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>\n<div>\n <span class=\"colour\" style=\"color: rgb(0, 0, 0)\"><span class=\"font\" style=\"font-family: Lato\"><span class=\"size\" style=\"font-size: 12pt; vertical-align: baseline; font-weight: 400\"><span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">Want to tailor this form specifically to your needs?</span></span></span></span></span>\n <br>\n</div>\n<div>\n <br>\n</div>\n<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">If this form doesn't cover your requirement, simply navigate to 'Edit this Application' at the top right to enter Edit Mode. </span><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>\n<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>\n<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">Here, you can open the form builder and add your unique fields. </span><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>\n<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>\n<div>\n <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">For guidance on adding and customizing fields, </span></span> <a style=\"color: rgb(0, 0, 238)\" rel=\"noopener noreferrer\" target=\"_blank\" href=\"https://help.zoho.com/portal/en/kb/creator/developer-guide/forms/add-and-manage-fields/articles/understand-fields\"><span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\">click here to access</span></span></a> <span class=\"font\" style=\"font-family: Lato, sans-serif\"><span class=\"size\" style=\"font-size: 16px\"> our quick guide. </span><span class=\"size\" style=\"font-size: 16px\">\n   <br>\n  </span></span>\n</div>"
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_Tickets
+		{
+			displayname = "Service Tickets"
+			success message = "Service Ticket Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Ticket_ID
+			(
+    			type = autonumber
+				displayname = "Ticket ID"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Customers
+			(
+				type = picklist	
+				values  = Customers.ID
+    			displayformat = [Company_name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Installed_Assets
+			(
+				type = picklist	
+				displayname = "Installed Assets"
+				values  = Installed_Assets.ID
+    			displayformat = [Serial_Number]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Issue_Priority
+			(
+				type = picklist
+				displayname = "Issue Priority"
+				maxchar = 100
+				values = {"Critical","High","Normal"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue_Description
+			(
+    			type = textarea
+				displayname = "Issue Description	"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reported_Timestamp
+			(
+    			type = datetime
+				displayname = "Reported Timestamp	"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			SLA_Deadline
+			(
+    			type = datetime
+				displayname = "SLA Deadline"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Assigned_Technician
+			(
+				type = picklist	
+				displayname = "Assigned Technician	"
+				values  = Technicians_Form.ID
+    			displayformat = [Technician_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Job_Status
+			(
+				type = picklist
+				displayname = "Job Status	"
+				maxchar = 100
+				values = {"Open","Assigned","In-Progress","Pending Parts","Closed"}
+				initial value = "Open"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Labor_Hours
+			(
+				type = decimal
+				displayname = "	Labor Hours"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Parts_Used
+			(
+				type = grid
+				displayname = "Parts Used"
+				Part
+				(
+					type = picklist	
+					values  = Spare_Parts_Inventory.ID
+    				displayformat = [Part_SKU]
+					sortorder = ascending
+					width = medium
+				)
+				Quantity_Used
+				(
+					type = number
+					displayname = "Quantity Used"
+					width = medium
+				)
+				Available_Stock
+				(
+					type = number
+					displayname = "Available Stock"
+					width = medium
+				)
+				Unit_Selling_PriceUnit_Selling_Price
+				(
+					displayname = "Unit Selling Price"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section1
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Proof_of_Work_Photo
+			(
+    			type = image
+				displayname = "Proof of Work Photo"
+				source  = file
+				aspect ratio = original
+				camera = primary
+				show gallery = true
+				switch camera = true
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Section2
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 4
+	 			column = 0   
+				width = medium
+			)
+			Customer_Digital_Signature
+			(
+    			type = signature
+				displayname = "Customer Digital Signature"
+	 			row = 4
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Section3
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 5
+	 			column = 0   
+				width = medium
+			)
+			Repeat_Failure
+			(
+    			type = checkbox
+				displayname = "Repeat Failure"
+				initial value = false
+	 			row = 5
+	 			column = 1   
+				width = medium
+			)
+			Section4
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 6
+	 			column = 0   
+				width = medium
+			)
+			Closed_Timestamp
+			(
+    			type = datetime
+				displayname = "Closed Timestamp"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 6
+	 			column = 1   
+				width = medium
+			)
+			Section5
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 7
+	 			column = 0   
+				width = medium
+			)
+			SLA_Met
+			(
+    			type = checkbox
+				displayname = "	SLA Met"
+				initial value = false
+	 			row = 7
+	 			column = 1   
+				width = medium
+			)
+			Section6
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 8
+	 			column = 0   
+				width = medium
+			)
+			SLA_Alert_Sent
+			(
+    			type = checkbox
+				displayname = "SLA Alert Sent"
+				initial value = false
+	 			row = 8
+	 			column = 1   
+				width = medium
+			)
+			Section7
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 9
+	 			column = 0   
+				width = medium
+			)
+			Caused_Repeat
+			(
+    			type = checkbox
+				displayname = "	Caused Repeat"
+				initial value = false
+	 			row = 9
+	 			column = 1   
+				width = medium
+			)
+			Section8
+			(
+				type = section
+				displayname = "Section"
+				visibility = true
+	 			row = 10
+	 			column = 0   
+				width = medium
+			)
+			Invoice_Generated
+			(
+    			type = checkbox
+				displayname = "	Invoice Generated"
+				initial value = false
+	 			row = 10
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Spare_Parts_Inventory
+		{
+			displayname = "Spare Parts Inventory"
+			success message = "Parts Inventory Spared Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Part_SKU
+			(
+    			type = text
+				displayname = "Part SKU"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Part_Name
+			(
+    			type = text
+				displayname = "Part Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Compatible_Asset_Type
+			(
+				type = picklist
+				displayname = "Compatible Asset Type"
+				maxchar = 100
+				values = {"Solar Inverter","Industrial UPS","EV Charger"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Stock_on_Hand
+			(
+				type = number
+				displayname = "Stock on Hand"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Reorder_Level
+			(
+				type = number
+				displayname = "Reorder Level"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Unit_Cost_Price
+			(
+				displayname = "Unit Cost Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Unit_Selling_Price
+			(
+				displayname = "Unit Selling Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Below_Reorder
+			(
+    			type = text
+				displayname = "Below Reorder"
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  if(Stock_on_Hand < Reorder_Level,"Yes","No")
+    						visibility = false
+    						format = plaintext
+    			)
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Spare"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Technicians_Form
+		{
+			displayname = "Technicians Form"
+			success message = "Technician Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Employee_ID
+			(
+    			type = text
+				displayname = "Employee ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Technician_Name
+			(
+    			type = text
+				displayname = "Technician Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Assigned_Zone
+			(
+				type = picklist
+				displayname = "Assigned Zone"
+				maxchar = 100
+				values = {"NCR","Dehradun","Chandigarh","Jaipur"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Skills
+			(
+				type = list	
+				values = {"Solar Inverter","Industrial UPS","EV Charger"}
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Current_Status
+			(
+				type = picklist
+				displayname = "Current Status"
+				maxchar = 100
+				values = {"Available","On-Job","On-Leave"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Hourly_Cost_Rate
+			(
+				displayname = "Hourly Cost Rate"
+				type = INR
+				format = commadotindian
+				maxchar = 4
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		list All_Expenses
+		{
+			displayName = "All Expenses"
+			show all rows from Self_Service_Form  [What_do_you_want_to_do == "Expense Claim"]  
+			(
+				What_do_you_want_to_do as "What do you want to do?"
+				Leave_Type as "Leave Type"
+				Start_Date as "Start Date"
+				End_Date as "End Date"
+				Reason
+				Emergency_Contact as "Emergency Contact"
+				Date_field as "Date"
+				Hours_Worked as "Hours Worked"
+				Project_Task as "Project/Task"
+				Notes
+				Expense_Date as "Expense Date"
+				Amount
+				Expense_Type as "Expense Type"
+				Notes1 as "Notes"
+			)
+
+		}
+		default list All_Leaves
+		{
+			displayName = "All Leaves"
+			show all rows from Self_Service_Form  [What_do_you_want_to_do == "Leave Request"]  
+			(
+				What_do_you_want_to_do as "What do you want to do?"
+				Leave_Type as "Leave Type"
+				Start_Date as "Start Date"
+				End_Date as "End Date"
+				Reason
+				Emergency_Contact as "Emergency Contact"
+				Date_field as "Date"
+				Hours_Worked as "Hours Worked"
+				Project_Task as "Project/Task"
+				Notes
+				Expense_Date as "Expense Date"
+				Amount
+				Expense_Type as "Expense Type"
+				Notes1 as "Notes"
+			)
+
+		}
+		default list All_Customers
+		{
+			displayName = "All Customers"
+			show all rows from Customers    
+			(
+				Company_name as "Company name "
+				Zone
+				Tier
+				Billing_Email as "Billing Email"
+				Credit_Limit as "Credit Limit "
+			)
+
+		}
+		default list All_Assets
+		{
+			displayName = "All Assets"
+			show all rows from Installed_Assets    
+			(
+				Serial_Number as "Serial Number"
+				Asset_Type as "Asset Type"
+				Customers
+				Installation_Date as "Installation Date"
+				Warranty_Expiry_Date as "Warranty Expiry Date"
+				AMC_Status as "AMC Status"
+			)
+
+		}
+		default list All_Parts_Inventories
+		{
+			displayName = "All Parts Inventories"
+			show all rows from Spare_Parts_Inventory    
+			(
+				Part_SKU as "Part SKU"
+				Part_Name as "Part Name"
+				Compatible_Asset_Type as "Compatible Asset Type"
+				Stock_on_Hand as "Stock on Hand"
+				Reorder_Level as "Reorder Level"
+				Unit_Cost_Price as "Unit Cost Price"
+				Unit_Selling_Price as "Unit Selling Price"
+				Below_Reorder as "Below Reorder"
+			)
+
+		}
+		list All_Technicians
+		{
+			displayName = "All Technicians"
+			show all rows from Technicians_Form    
+			(
+				Employee_ID as "Employee ID"
+				Technician_Name as "Technician Name"
+				Email
+				Assigned_Zone as "Assigned Zone"
+				Skills
+				Current_Status as "Current Status"
+				Hourly_Cost_Rate as "Hourly Cost Rate"
+			)
+
+		}
+		default list All_Invoices
+		{
+			displayName = "All Invoices"
+			show all rows from Invoices    
+			(
+				Invoice_Number as "Invoice Number"
+				Customers
+				Invoice_Date as "Invoice Date"
+				Contract_Applied as "	Contract Applied"
+				Parts_Total as "Parts Total"
+				Labour_Total as "Labour Total"
+				Callout_Fee as "Callout Fee"
+				Discount
+				Final_Payable_Amount as "Final Payable Amount"
+				Parts_Cost_Total as "Parts Cost Total"
+				Parts_Margin as "Parts Margin"
+				Payment_Status as "Payment Status"
+			)
+
+		}
+		default list All_Service_Tickets
+		{
+			displayName = "All Service Tickets"
+			show all rows from Service_Tickets    
+			(
+				Ticket_ID as "Ticket ID"
+				Customers
+				Installed_Assets as "Installed Assets"
+				Issue_Priority as "Issue Priority"
+				Issue_Description as "Issue Description	"
+				Reported_Timestamp as "Reported Timestamp	"
+				SLA_Deadline as "SLA Deadline"
+				Assigned_Technician as "Assigned Technician	"
+				Job_Status as "Job Status	"
+				Parts_Used.Part as "Parts Used"
+				Labor_Hours as "	Labor Hours"
+				Proof_of_Work_Photo as "Proof of Work Photo"
+				Customer_Digital_Signature as "Customer Digital Signature"
+				Repeat_Failure as "Repeat Failure"
+				Closed_Timestamp as "Closed Timestamp"
+				SLA_Met as "	SLA Met"
+				SLA_Alert_Sent as "SLA Alert Sent"
+				Caused_Repeat as "	Caused Repeat"
+				Invoice_Generated as "	Invoice Generated"
+			)
+
+		}
+		list Low_Stock_Parts
+		{
+			displayName = "Low Stock Parts"
+			show all rows from Spare_Parts_Inventory    
+			(
+				Part_SKU as "Part SKU"
+				Part_Name as "Part Name"
+				Compatible_Asset_Type as "Compatible Asset Type"
+				Stock_on_Hand as "Stock on Hand"
+				Reorder_Level as "Reorder Level"
+				Unit_Cost_Price as "Unit Cost Price"
+				Unit_Selling_Price as "Unit Selling Price"
+				Below_Reorder as "Below Reorder"
+			)
+
+		}
+	}
+	pages
+	{
+		page Dashboard
+		{
+			displayname = "Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '17px'\n\tpaddingLeft = '17px'\n\tpaddingRight = '0px'\n\tpaddingBottom = '17px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#000000'\n\tsize = '24px'\n\tfontFamily = 'lato, arimo, sans-serif' \n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = '\uD83C\uDF1F Welcome To Your Employee Self Service App'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpaddingTop = '0px'\n\tpaddingLeft = '17px'\n\tpaddingRight = '17px'\n\tpaddingBottom = '17px'\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#595959'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Experience an app that works the way you do. Tailored for flexibility and efficiency, it can be designed to align perfectly with your workflow.'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.Self_Service_Form.Amount.sum'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tbgColor = '#FAFAFA'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Total Expense Reimbursed'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='32%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'What_do_you_want_to_do == &quot;Expense Claim&quot;'\n\t  value = 'thisapp.Self_Service_Form.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tbgColor = '#FAFAFA'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Expense Claims'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='35%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tcolor = '#3F3F3F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'What_do_you_want_to_do == &quot;Leave Request&quot;'\n\t  value = 'thisapp.Self_Service_Form.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tbgColor = '#FAFAFA'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Leaves Taken'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\ttype = 'Column'\n\tbgColor = 'rgb(255, 255, 255)'\n\ttheme = 'theme4'\n\tlegendPos = 'center.bottom'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Self_Service_Form'\n\txfield = 'Amount'\n\tyfields = 'sum:Amount'\n/>\n\n</column><column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\ttype = 'Pie'\n\tbgColor = 'rgb(255, 255, 255)'\n\ttheme = 'theme4'\n\tlegendPos = 'center.bottom'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Self_Service_Form'\n\txfield = 'Leave_Type'\n\tyfields = 'count:Leave_Type'\n\t\tDelugeCriteria = 'Leave_Type is not null'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Leaves'\n\t\tcriteriaString = 'What_do_you_want_to_do == &quot;Leave Request&quot;'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_Footer = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'left'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tcolor = '#3F3F3F'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'Creator tip: You\u2019re looking at the Pages component in Zoho Creator. These pages are your ultimate tool for turning extensive data into actionable insights and dashboards.'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '10px'\n\tmarginRight = '0px' \n\tmarginTop = '15px'\n\tcolor = '#AAAAAA'\n\tsize = '16px'\n\titalic = 'true' \n\ttype = 'Text'\n\n\tbgColor = 'rgba(0, 0, 0, 0)'\n\n\n\n\n\n\n\t  value = 'You might have seen the sample data in the app. When you&apos;re done looking around and ready to use your own data, just\u00A0go to a report, right-click, choose Select all records and then click Delete.'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<button \n\t\tmarginLeft = '1px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '5px'\n\n    action = 'OpenReport'\n\t\tcomponentLinkName = 'All_Leaves'\n\t\ttarget = 'same-window'\n\tcolor = '#AAAAAA'\n\tsize = '16px'\n\titalic = 'true' \n\ttext ='View a Report'\n\t\ttype = 'flat'\n\t\tbgColor = '#FFFFFF'\n\t\tcornerRadius = '3px' \n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+		page Command_Centre
+		{
+			displayname = "Command Centre"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='12%'\n   \t>\n\t<panel elementName='Panel'\n \n\t\n\ttitle = 'Open Tickets'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Issue_Priority == &quot;Critical&quot; &amp;&amp; Job_Status != &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'open'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='12%'\n   \t>\n\t<panel elementName='Panel 1'\n \n\t\n\ttitle = 'Critical Open'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Issue_Priority == &quot;&quot; &amp;&amp; Job_Status != &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'critical tickets'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='13%'\n   \t>\n\t<panel elementName='Panel 2'\n \n\t\n\ttitle = 'Closed Tickets'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Job_Status == &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'closed'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='14%'\n   \t>\n\t<panel elementName='Panel 3'\n \n\t\n\ttitle = 'SLA Breached'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Job_Status != &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'missed SLA'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='14%'\n   \t>\n\t<panel elementName='Panel 4'\n \n\t\n\ttitle = 'Repeat Failures'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Job_Status != &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'repeat issues'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='17%'\n   \t>\n\t<panel elementName='Panel 5'\n \n\t\n\ttitle = 'Low Stock Parts'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Job_Status == &quot;Closed&quot;'\n\t  value = 'thisapp.Service_Tickets.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'parts to reorder'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='18%'\n   \t>\n\t<panel elementName='Panel 6'\n \n\t\n\ttitle = 'Parts Revenue \u20B9'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Invoices.Parts_Total.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'parts billed'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Service_Tickets'\n\t\n\t\tiszreport = 'false'\n\t\t\t\t\tzc_RetainChanges = 'true'\n\theightType = 'auto'\n\theightValue = '700'\n/>\n</column><column\n   \t\t width='50%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Invoices'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			show_hide_form_fields as "show/hide form fields"
+			{
+				type =  form
+				form = Self_Service_Form
+
+				record event = on add or edit
+
+				field rules
+				{
+					actions  (What_do_you_want_to_do == "Leave Request")
+					{
+						hide Expense_Claim,Timesheet_Entry,Something_Else;
+					}
+					actions  (What_do_you_want_to_do == "Timesheet Entry")
+					{
+						hide Expense_Claim,Leave_Request,Something_Else;
+					}
+					actions  (What_do_you_want_to_do == "Expense Claim")
+					{
+						hide Timesheet_Entry,Leave_Request,Something_Else;
+					}
+					actions  (What_do_you_want_to_do is null)
+					{
+						hide Expense_Claim,Leave_Request,Timesheet_Entry,Something_Else;
+					}
+					actions  (What_do_you_want_to_do == "Something else")
+					{
+						hide Expense_Claim,Leave_Request,Timesheet_Entry;
+					}
+				}
+
+			}
+			Ticket_On_Load as "Ticket_On_Load"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on add
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Reported_Timestamp = zoho.currenttime;
+										input.Job_Status = "Open";
+										disable Reported_Timestamp;
+										disable SLA_Deadline;
+										disable Repeat_Failure;
+										hide Closed_Timestamp;
+										hide SLA_Met;
+										hide SLA_Alert_Sent;
+										hide Caused_Repeat;
+										hide Invoice_Generated;
+						)
+					}
+				}
+
+			}
+			Set_SLA_Deadline1 as "Set_SLA_Deadline"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											cust = Customers[ID == input.Customers];
+										if(input.Reported_Timestamp == null)
+										{
+											input.Reported_Timestamp = zoho.currenttime;
+										}
+										slaHours = 24;
+										if(input.Issue_Priority == "Critical")
+										{
+											if(cust.Tier == "Platinum")
+											{
+												slaHours = 4;
+											}
+											else if(cust.Tier == "Gold")
+											{
+												slaHours = 8;
+											}
+										}
+										input.SLA_Deadline = input.Reported_Timestamp.addHour(slaHours);
+						)
+					}
+				}
+
+			}
+			Filter_Assets_By_Customer as "Filter_Assets_By_Customer"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on add or edit
+
+				on user input of Customers
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											clear Installed_Assets;
+										if(input.Customers != null)
+										{
+											assetIds = Installed_Assets[Customers == input.Customers].ID.getAll();
+											input.Installed_Assets:ui.add(assetIds);
+										}
+						)
+					}
+				}
+
+			}
+			Filter_Technicians as "Filter_Technicians"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on add or edit
+
+				on user input of Installed_Assets
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											clear Assigned_Technician;
+										if(input.Customers != null && input.Installed_Assets != null)
+										{
+											cust = Customers[ID == input.Customers];
+											asset = Installed_Assets[ID == input.Installed_Assets];
+											techIds = List();
+											for each  t in Technicians_Form[Assigned_Zone == cust.Zone && Current_Status == "Available"]
+											{
+												if(t.Skills.contains(asset.Asset_Type))
+												{
+													techIds.add(t.ID);
+												}
+											}
+											input.Assigned_Technician:ui.add(techIds);
+											if(techIds.size() == 0)
+											{
+												alert "No available " + asset.Asset_Type + " technician in " + cust.Zone + ". Save as Open and assign later.";
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Ticket_Edit_Checks as "Ticket_Edit_Checks"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on edit
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											errors = List();
+										savedTicket = Service_Tickets[ID == input.ID];
+										if(savedTicket.Job_Status == "Closed")
+										{
+											errors.add("This ticket is Closed and invoiced. It cannot be changed.");
+										}
+										if(input.Job_Status != "Open" && input.Assigned_Technician == null)
+										{
+											errors.add("Assign a technician before moving the ticket past Open.");
+										}
+										asset = Installed_Assets[ID == input.Installed_Assets];
+										for each  r in input.Parts_Used
+										{
+											part = Spare_Parts_Inventory[ID == r.Part];
+											if(part.Compatible_Asset_Type != asset.Asset_Type)
+											{
+												errors.add(part.Part_SKU + " is a " + part.Compatible_Asset_Type + " part, not for " + asset.Asset_Type + ".");
+											}
+											if(r.Quantity_Used > part.Stock_on_Hand)
+											{
+												errors.add("Only " + part.Stock_on_Hand + " of " + part.Part_SKU + " in stock. Reduce quantity or set status to Pending Parts.");
+											}
+										}
+										if(input.Job_Status == "Closed")
+										{
+											if(input.Labor_Hours == null || input.Labor_Hours <= 0)
+											{
+												errors.add("Labor Hours must be greater than 0 to close.");
+											}
+											if(input.Proof_of_Work_Photo == null || input.Proof_of_Work_Photo == "")
+											{
+												errors.add("Upload a Proof-of-Work Photo to close.");
+											}
+											if(input.Customer_Digital_Signature == null || input.Customer_Digital_Signature == "")
+											{
+												errors.add("Capture the Customer Digital Signature to close.");
+											}
+										}
+										if(errors.size() > 0)
+										{
+											alert errors.toString("\n");
+											cancel submit;
+										}
+						)
+					}
+				}
+
+			}
+			Deduct_Parts_And_Invoice1 as "Deduct_Parts_And_Invoice"
+			{
+				type =  form
+				form = Self_Service_Form
+
+				record event = on edit
+
+				on success
+				{
+				}
+
+			}
+			Invoice_On_Close as "Invoice_On_Close"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Job_Status == "Closed" && input.Invoice_Generated != true)
+										{
+											asset = Installed_Assets[ID == input.Installed_Assets];
+											partsGross = 0.0;
+											partsCost = 0.0;
+											for each  r in input.Parts_Used
+											{
+												part = Spare_Parts_Inventory[ID == r.Part];
+												newStock = part.Stock_on_Hand - r.Quantity_Used;
+												part.Stock_on_Hand=newStock;
+												partsGross = partsGross + r.Quantity_Used * part.Unit_Selling_Price;
+												partsCost = partsCost + r.Quantity_Used * part.Unit_Cost_Price;
+												if(newStock < part.Reorder_Level)
+												{
+													sendmail
+													[
+														from :zoho.adminuserid
+														to :zoho.adminuserid
+														subject :"Reorder alert: " + part.Part_SKU + " " + part.Part_Name
+														message :"Stock is now " + newStock + ", below reorder level " + part.Reorder_Level + "."
+													]
+												}
+											}
+											contractType = "Out-of-Contract";
+											if(asset.Warranty_Expiry_Date != null && input.Reported_Timestamp.toDate() <= asset.Warranty_Expiry_Date)
+											{
+												contractType = "Warranty";
+											}
+											else if(asset.AMC_Status == "Active")
+											{
+												contractType = "AMC";
+											}
+											laborTotal = input.Labor_Hours * 800;
+											calloutFee = 1500;
+											discountAmt = 0;
+											partsBilled = partsGross;
+											if(contractType == "Warranty")
+											{
+												discountAmt = partsGross + laborTotal + calloutFee;
+												partsBilled = 0;
+											}
+											else if(contractType == "AMC")
+											{
+												discountAmt = laborTotal + calloutFee + partsGross * 0.2;
+												partsBilled = partsGross * 0.8;
+											}
+											insert into Invoices
+											[
+												Added_User=zoho.loginuser
+												Customers=input.Customers
+												Invoice_Date=zoho.currentdate
+												Contract_Applied=contractType
+												Parts_Total=partsGross
+												Labour_Total=laborTotal
+												Callout_Fee=calloutFee
+												Discount=discountAmt
+												Final_Payable_Amount=partsGross + laborTotal + calloutFee - discountAmt
+												Parts_Cost_Total=partsCost
+												Parts_Margin=partsBilled - partsCost
+												Payment_Status="Unpaid"
+											]
+											input.Invoice_Generated = true;
+											input.Closed_Timestamp = zoho.currenttime;
+											if(zoho.currenttime <= input.SLA_Deadline)
+											{
+												input.SLA_Met = true;
+											}
+											else
+											{
+												input.SLA_Met = false;
+											}
+											if(input.Assigned_Technician != null)
+											{
+												tech = Technicians_Form[ID == input.Assigned_Technician];
+												tech.Current_Status="Available";
+											}
+										}
+										else if(input.Assigned_Technician != null)
+										{
+											tech = Technicians_Form[ID == input.Assigned_Technician];
+											tech.Current_Status="On-Job";
+										}
+						)
+					}
+				}
+
+			}
+			Repeat_Failure_Check as "Repeat_Failure_Check"
+			{
+				type =  form
+				form = Service_Tickets
+
+				record event = on add
+
+				on validate
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Installed_Assets != null)
+										{
+											cutoff = zoho.currenttime.subDay(30);
+											prevTickets = Service_Tickets[Installed_Assets == input.Installed_Assets && Job_Status == "Closed" && Closed_Timestamp >= cutoff];
+											if(prevTickets.count() > 0)
+											{
+												input.Repeat_Failure = true;
+												for each  p in prevTickets
+												{
+													p.Caused_Repeat=true;
+												}
+											}
+											else
+											{
+												input.Repeat_Failure = false;
+											}
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Customers
+			{
+				label placement = left
+			}
+			form Installed_Assets
+			{
+				label placement = left
+			}
+			form Invoices
+			{
+				label placement = left
+			}
+			form Self_Service_Form
+			{
+				label placement = left
+			}
+			form Service_Tickets
+			{
+				label placement = left
+			}
+			form Spare_Parts_Inventory
+			{
+				label placement = left
+			}
+			form Technicians_Form
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Expenses
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Expense_Date as "Expense Date"
+								Amount
+								Expense_Type as "Expense Type"
+								Notes
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								What_do_you_want_to_do as "What do you want to do?"
+								Leave_Type as "Leave Type"
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								Reason
+								Emergency_Contact as "Emergency Contact"
+								Date_field as "Date"
+								Hours_Worked as "Hours Worked"
+								Project_Task as "Project/Task"
+								Notes
+								Expense_Date as "Expense Date"
+								Amount
+								Expense_Type as "Expense Type"
+								Notes1 as "Notes"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Leaves
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Leave_Type as "Leave Type"
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								Reason
+								Emergency_Contact as "Emergency Contact"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								What_do_you_want_to_do as "What do you want to do?"
+								Leave_Type as "Leave Type"
+								Start_Date as "Start Date"
+								End_Date as "End Date"
+								Reason
+								Emergency_Contact as "Emergency Contact"
+								Date_field as "Date"
+								Hours_Worked as "Hours Worked"
+								Project_Task as "Project/Task"
+								Notes
+								Expense_Date as "Expense Date"
+								Amount
+								Expense_Type as "Expense Type"
+								Notes1 as "Notes"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Customers
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Company_name as "Company name "
+								Zone
+								Tier
+								Billing_Email as "Billing Email"
+								Credit_Limit as "Credit Limit "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Company_name as "Company name "
+								Zone
+								Tier
+								Billing_Email as "Billing Email"
+								Credit_Limit as "Credit Limit "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Assets
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Serial_Number as "Serial Number"
+								Asset_Type as "Asset Type"
+								Customers
+								Installation_Date as "Installation Date"
+								Warranty_Expiry_Date as "Warranty Expiry Date"
+								AMC_Status as "AMC Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Serial_Number as "Serial Number"
+								Asset_Type as "Asset Type"
+								Customers
+								Installation_Date as "Installation Date"
+								Warranty_Expiry_Date as "Warranty Expiry Date"
+								AMC_Status as "AMC Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Parts_Inventories
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Part_SKU as "Part SKU"
+								Part_Name as "Part Name"
+								Compatible_Asset_Type as "Compatible Asset Type"
+								Stock_on_Hand as "Stock on Hand"
+								Reorder_Level as "Reorder Level"
+								Unit_Cost_Price as "Unit Cost Price"
+								Unit_Selling_Price as "Unit Selling Price"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Part_SKU as "Part SKU"
+								Part_Name as "Part Name"
+								Compatible_Asset_Type as "Compatible Asset Type"
+								Stock_on_Hand as "Stock on Hand"
+								Reorder_Level as "Reorder Level"
+								Unit_Cost_Price as "Unit Cost Price"
+								Unit_Selling_Price as "Unit Selling Price"
+								Below_Reorder as "Below Reorder"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Technicians
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Technician_Name as "Technician Name"
+								Email
+								Assigned_Zone as "Assigned Zone"
+								Skills
+								Current_Status as "Current Status"
+								Hourly_Cost_Rate as "Hourly Cost Rate"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Employee_ID as "Employee ID"
+								Technician_Name as "Technician Name"
+								Email
+								Assigned_Zone as "Assigned Zone"
+								Skills
+								Current_Status as "Current Status"
+								Hourly_Cost_Rate as "Hourly Cost Rate"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Invoices
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Invoice_Number as "Invoice Number"
+								Customers
+								Invoice_Date as "Invoice Date"
+								Contract_Applied as "	Contract Applied"
+								Parts_Total as "Parts Total"
+								Labour_Total as "Labour Total"
+								Callout_Fee as "Callout Fee"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Invoice_Number as "Invoice Number"
+								Customers
+								Invoice_Date as "Invoice Date"
+								Contract_Applied as "	Contract Applied"
+								Parts_Total as "Parts Total"
+								Labour_Total as "Labour Total"
+								Callout_Fee as "Callout Fee"
+								Discount
+								Final_Payable_Amount as "Final Payable Amount"
+								Parts_Cost_Total as "Parts Cost Total"
+								Parts_Margin as "Parts Margin"
+								Payment_Status as "Payment Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Service_Tickets
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Customers
+								Installed_Assets as "Installed Assets"
+								Issue_Priority as "Issue Priority"
+								Issue_Description as "Issue Description	"
+								Reported_Timestamp as "Reported Timestamp	"
+								SLA_Deadline as "SLA Deadline"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Ticket_ID as "Ticket ID"
+								Customers
+								Installed_Assets as "Installed Assets"
+								Issue_Priority as "Issue Priority"
+								Issue_Description as "Issue Description	"
+								Reported_Timestamp as "Reported Timestamp	"
+								SLA_Deadline as "SLA Deadline"
+								Assigned_Technician as "Assigned Technician	"
+								Job_Status as "Job Status	"
+								Parts_Used.Part as "Parts Used"
+								Labor_Hours as "	Labor Hours"
+								Proof_of_Work_Photo as "Proof of Work Photo"
+								Customer_Digital_Signature as "Customer Digital Signature"
+								Repeat_Failure as "Repeat Failure"
+								Closed_Timestamp as "Closed Timestamp"
+								SLA_Met as "	SLA Met"
+								SLA_Alert_Sent as "SLA Alert Sent"
+								Caused_Repeat as "	Caused Repeat"
+								Invoice_Generated as "	Invoice Generated"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Low_Stock_Parts
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Part_SKU as "Part SKU"
+								Part_Name as "Part Name"
+								Compatible_Asset_Type as "Compatible Asset Type"
+								Stock_on_Hand as "Stock on Hand"
+								Reorder_Level as "Reorder Level"
+								Unit_Cost_Price as "Unit Cost Price"
+								Unit_Selling_Price as "Unit Selling Price"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Part_SKU as "Part SKU"
+								Part_Name as "Part Name"
+								Compatible_Asset_Type as "Compatible Asset Type"
+								Stock_on_Hand as "Stock on Hand"
+								Reorder_Level as "Reorder Level"
+								Unit_Cost_Price as "Unit Cost Price"
+								Unit_Selling_Price as "Unit Selling Price"
+								Below_Reorder as "Below Reorder"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "space"
+				icon = "tech-desktop"
+
+				section Home
+				{
+					displayname = "Home"
+					icon = "ui-1-home-minimal"
+					page Dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+					page Command_Centre
+					{
+						icon = "design-command"
+					}
+				}
+				section All_Reports
+				{
+					displayname = "All Reports"
+					icon = "arrows-1-circle-down-12"
+					report All_Expenses
+					{
+						icon = "design-bullet-list-69"
+					}
+					report All_Leaves
+					{
+						icon = "design-bullet-list-69"
+					}
+				}
+				section Add_Record
+				{
+					displayname = "Add Record"
+					icon = "ui-1-simple-add"
+					form  Self_Service_Form
+					{
+						icon = "shopping-tag-sale"
+					}
+				}
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = connection
+						displayname = "Connection"
+						icon = "tech-2-device-connection"
+					}
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Task"
+						icon = "design-todo"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Task"
+						icon = "ui-2-hourglass"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Technicians
+				{
+					displayname = "Technicians"
+					icon = "health-flask"
+					form  Technicians_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Technicians
+					{
+						icon = "design-2-form"
+					}
+				}
+				section Customers
+				{
+					displayname = "Customers"
+					icon = "shopping-mobile-card"
+					form  Customers
+					{
+						icon = "shopping-mobile-card"
+					}
+					report All_Customers
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Assets
+				{
+					displayname = "Assets"
+					icon = "business-stock"
+					form  Installed_Assets
+					{
+						icon = "sport-energy-supplement"
+					}
+					report All_Assets
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Parts_Inventories
+				{
+					displayname = "Parts Inventories"
+					icon = "transportation-helicopter"
+					form  Spare_Parts_Inventory
+					{
+						icon = "shopping-stock"
+					}
+					report All_Parts_Inventories
+					{
+						icon = "tech-desktop"
+					}
+					report Low_Stock_Parts
+					{
+						icon = "shopping-stock"
+					}
+				}
+				section Invoices
+				{
+					displayname = "Invoices"
+					icon = "shopping-receipt"
+					form  Invoices
+					{
+						icon = "shopping-receipt"
+					}
+					report All_Invoices
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Service_Tickets
+				{
+					displayname = "Service Tickets"
+					icon = "media-1-ticket-75"
+					form  Service_Tickets
+					{
+						icon = "media-1-ticket-75"
+					}
+					report All_Service_Tickets
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+					show = {section,component}
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "14"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Self_Service_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = onecolumn
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "app_icon"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Self_Service_Form
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "1"
+			color options
+			{
+				color = darkgrey
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}

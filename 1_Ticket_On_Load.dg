@@ -1,0 +1,11 @@
+// Service Tickets | Created | Load of the form
+input.Reported_Timestamp = zoho.currenttime;
+input.Job_Status = "Open";
+disable Reported_Timestamp;
+disable SLA_Deadline;
+disable Repeat_Failure;
+hide Closed_Timestamp;
+hide SLA_Met;
+hide SLA_Alert_Sent;
+hide Caused_Repeat;
+hide Invoice_Generated;

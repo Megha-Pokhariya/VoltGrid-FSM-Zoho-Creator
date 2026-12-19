@@ -1,0 +1,20 @@
+// Service Tickets | Created | Validations on form submission
+// SLA: Platinum + Critical = 4h, Gold + Critical = 8h, everything else = 24h
+cust = Customers[ID == input.Customers];
+if(input.Reported_Timestamp == null)
+{
+	input.Reported_Timestamp = zoho.currenttime;
+}
+slaHours = 24;
+if(input.Issue_Priority == "Critical")
+{
+	if(cust.Tier == "Platinum")
+	{
+		slaHours = 4;
+	}
+	else if(cust.Tier == "Gold")
+	{
+		slaHours = 8;
+	}
+}
+input.SLA_Deadline = input.Reported_Timestamp.addHour(slaHours);

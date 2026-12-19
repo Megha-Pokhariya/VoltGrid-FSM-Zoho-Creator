@@ -1,0 +1,11 @@
+Part SKU,Part Name,Compatible Asset Type,Stock on Hand,Reorder Level,Unit Cost Price,Unit Selling Price
+SP-INV-01,MPPT Charge Controller Board,Solar Inverter,12,5,4200,6500
+SP-INV-02,DC Isolator Switch 32A,Solar Inverter,4,5,950,1600
+SP-INV-03,Inverter Cooling Fan 24V,Solar Inverter,18,6,600,1100
+SP-UPS-01,IGBT Power Module 100A,Industrial UPS,3,4,5500,8500
+SP-UPS-02,Static Bypass Relay,Industrial UPS,10,4,1800,3000
+SP-UPS-03,SMPS Control PCB,Industrial UPS,6,5,2400,4000
+SP-EV-01,Type-2 Charging Gun Assembly,EV Charger,5,3,7200,11500
+SP-EV-02,RFID Reader Module,EV Charger,2,3,1500,2600
+SP-EV-03,OCPP Communication Gateway,EV Charger,8,3,3800,6200
+SP-EV-04,AC Contactor 63A,EV Charger,15,5,1200,2100
