@@ -2,6 +2,10 @@
 
 A low-code Field Service Management app built on **Zoho Creator** for a fictional energy-equipment company, VoltGrid. It services Industrial UPS units, Solar Inverters and EV Chargers. The app runs the whole service lifecycle: a customer reports a fault, a technician is assigned, the parts used are recorded, stock is deducted, and an invoice is created with the right contract pricing.
 
+## Command Centre dashboard
+
+![Command Centre dashboard](dashboard.png)
+
 ## Features
 
 - **Master data:** Customers (with zone and tier), Installed Assets, Technicians (with zone, skills and status) and Spare Parts Inventory.
